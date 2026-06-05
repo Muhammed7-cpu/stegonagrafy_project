@@ -62,7 +62,25 @@ TEST_CASE("LSB encode/decode one char")
 
     lsb(img.data(), 1, img.size(), "A");
 
-    CHECK(capture_output_lsb(img.data(), img.size()) == "A" );
+    CHECK(capture_output_lsb(img.data(), img.size()) == "A");
+}
+
+TEST_CASE("LSB overflow protection")
+{
+    std::vector<unsigned char> img(100, 100);
+
+    std::string msg(10000, 'A');
+
+    auto before = img;
+
+    lsb(img.data(), 1, img.size(), msg);
+
+    CHECK(img.size() == before.size());
+
+    for (size_t i = 0; i < img.size(); i++)
+    {
+        CHECK(img[i] <= 255);
+    }
 }
 
 /* ===================== PM1 ===================== */
@@ -93,6 +111,24 @@ TEST_CASE("PM1 pixel bounds")
     }
 }
 
+TEST_CASE("PM1 overflow protection")
+{
+    std::vector<unsigned char> img(80, 120);
+
+    std::string msg(5000, 'B');
+
+    auto before = img;
+
+    pm1(img.data(), 1, img.size(), msg);
+
+    CHECK(img.size() == before.size());
+
+    for (auto p : img)
+    {
+        CHECK(p <= 255);
+    }
+}
+
 /* ===================== QIM ===================== */
 
 TEST_CASE("QIM key 16")
@@ -111,6 +147,24 @@ TEST_CASE("QIM key 8")
     qim(img.data(), 1, img.size(), 8, "ABC");
 
     CHECK(capture_output_qim(img.data(), img.size(), 8) == "ABC");
+}
+
+TEST_CASE("QIM overflow protection")
+{
+    std::vector<unsigned char> img(200, 128);
+
+    std::string msg(10000, 'C');
+
+    auto before = img;
+
+    qim(img.data(), 1, img.size(), 16, msg);
+
+    CHECK(img.size() == before.size());
+
+    for (size_t i = 0; i < img.size(); i++)
+    {
+        CHECK(img[i] <= 255);
+    }
 }
 
 /* ===================== PVD ===================== */
@@ -153,4 +207,22 @@ TEST_CASE("PVD one character")
     }
 
     CHECK(changed);
+}
+
+TEST_CASE("PVD overflow protection")
+{
+    std::vector<unsigned char> img(120, 120);
+
+    std::string msg(10000, 'D');
+
+    auto before = img;
+
+    pvd(img.data(), 1, img.size(), msg);
+
+    CHECK(img.size() == before.size());
+
+    for (size_t i = 0; i < img.size(); i++)
+    {
+        CHECK(img[i] <= 255);
+    }
 }

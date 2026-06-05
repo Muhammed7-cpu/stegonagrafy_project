@@ -31,6 +31,7 @@ void lsb(unsigned char* img, int choice, int sum_pic, std::string secret_for_tes
 
         for (int i = 0; i < secret.length(); i++){
             for (int j = 0; j < 8; j++){
+                if (k >= sum_pic) return;
                 uint8_t bit = (secret[i] >> j) & 1;
                 img[k] = (img[k] & 0xFE) | bit;   
                 k++;
@@ -67,6 +68,9 @@ void pm1(unsigned char* img, int choice, int sum_pic, std::string secret_for_tes
 
         for (int i = 0; i < secret.length(); i++){
             for(int j = 0; j < 8; j++){
+
+                if (k >= sum_pic) return;
+
                 uint8_t bit_sec = (secret[i] >> j) & 1;
                 uint8_t bit_img = img[k] & 1;
 
@@ -112,6 +116,9 @@ void qim(unsigned char* img, int choice, int sum_pic, int key, std::string secre
 
         for (int i = 0; i < secret.length(); i++){
             for(int j = 0; j < 8; j++){
+
+                if (k >= sum_pic) return;
+
                 uint8_t bit = (secret[i] >> j) & 1;
                 double shifr = (bit == 1 ) ? (key / 2.0) : 0.0;
 
@@ -155,9 +162,9 @@ void pvd(unsigned char* img, int choice, int sum_pic, std::string secret_for_tes
 
         int k = 0 , s_bit_len = 0;
 
-        while(k < sum_pic -1 && s_bit_len < secret.length() * 8){
+        while(k + 1 < sum_pic -1 && s_bit_len < secret.length() * 8){
             
-            int d = abs(img[k] - img[k +1]);
+            int d = abs(img[k] - img[k + 1]);
             
             int low, bits;
             if(d <= 7)          {low = 0; bits = 3;}
@@ -170,7 +177,9 @@ void pvd(unsigned char* img, int choice, int sum_pic, std::string secret_for_tes
             int b = 0;
             
             for(int i = 0; i < bits; i++){
-                if(secret[(s_bit_len + i) / 8] >> ((s_bit_len + i) % 8) & 1) b |= (1 << i);   
+                int idx = s_bit_len + i;
+                if (idx >= (int)secret.length() * 8) break;
+                if ((secret[idx / 8] >> (idx % 8)) & 1) b |= (1 << i);  
             }
             
             
@@ -209,7 +218,7 @@ void pvd(unsigned char* img, int choice, int sum_pic, std::string secret_for_tes
     int k = 0, bit = 0;
     unsigned char current = 0;
 
-    while(k < sum_pic - 1){
+    while(k + 1 < sum_pic - 1){
         int d = abs(img[k] - img[k + 1]);
         int low, bits;
 

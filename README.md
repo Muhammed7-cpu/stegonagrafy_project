@@ -19,6 +19,15 @@ cmake ..
 cmake --build .
 ```
 
+## Сборка документации
+
+```bash
+cd build
+
+cmake ..
+cmake --build . --target docs
+```
+
 ## Запуск программы
 
 ```bash
