@@ -1,0 +1,30 @@
+# Папка сборки
+build/
+
+# Исполняемые файлы
+*.exe
+
+# Объектные файлы
+*.o
+*.obj
+
+# Библиотеки
+*.a
+*.lib
+*.dll
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# IDE
+.vscode/
+.idea/
+
+# Файлы программы
+output.png
+
+# Логи
+*.log
